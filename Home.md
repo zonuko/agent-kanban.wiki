@@ -1,1 +1,25 @@
-Welcome to the agent-kanban wiki!
+# Agent Kanban Wiki
+
+Lauren Tan氏の講演 **「All Code Is Slop (Except Mine)」** の知見を実践・体得するための学習メモと設計解説をまとめた Wiki です。
+
+> **なぜリポジトリ内ではなく Wiki に置くのか？**
+> コードベース内に長大な自然言語ドキュメントを置くと、すぐに陳腐化するうえにAIエージェントが古い記述に引きずられる原因になります。
+> そのためリポジトリ内（`README.md` / `AGENTS.md`）は最小限の地図だけにとどめ、人間向けの深い背景解説や学習ノートはこの Wiki に分離しています。
+
+## コンテンツ一覧
+
+1. [[アーキテクチャとヘキサゴナルの違い|Architecture-and-Hexagonal]]
+   - 4層の逆ピラミッド構造
+   - 従来の人間向けヘキサゴナルアーキテクチャとの3つの決定的な違い
+   - ドキュメントをあえて薄く保つ理由
+2. [[カスタムESLintとAST解析の仕組み|Custom-ESLint-AST-Guide]]
+   - `slop-guard/no-use-effect` が何を見ているのか
+   - `ImportSpecifier` / `CallExpression` と実際の AST（JSON）構造
+   - エラーメッセージを「AIへの修正プロンプト」にする設計と ESQuery 小ワザ
+3. [[TLA+（SyncBoard.tla）の読み方ガイド|TLA-Plus-SyncBoard-Guide]]
+   - TLA+ とは何か（定理証明ではなく全状態探索）
+   - TLA+ 記号 → TypeScript 翻訳表
+   - `SyncBoard.tla` の4ブロック構造と `SyncBoard.cfg` の役割
+4. [[実プロダクトでのエンジニアリング実践（Day 2以降）|Day2-Engineering-Playbook]]
+   - テンプレートの先にある「本物のエンジニアリング」の5つの軸
+   - ガーデニング、Paved Road設計、不変条件の発見、検証UX、レガシー導入戦略
