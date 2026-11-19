@@ -22,8 +22,13 @@ Lauren Tan氏の講演 **「All Code Is Slop (Except Mine)」** の知見を実�
    - `SyncBoard.tla` の4ブロック構造と `SyncBoard.cfg` の役割
 4. [[Lean 4 定理証明（KanbanProofs.lean）の読み方ガイド|Lean4-Proofs-Guide]]
    - TLA+（モデル検査）と Lean 4（定理証明）の違い
+   - Lean 4 キーワード・タクティク → TypeScript 翻訳表と読み方
    - 仮想スクロール範囲計算・バージョン単調性・Undo/Redo可逆性の7定理
    - AIの `sorry` 誤魔化しを弾く Slop 防止ガード
-5. [[実プロダクトでのエンジニアリング実践（Day 2以降）|Day2-Engineering-Playbook]]
+5. [[仕様と実装のギャップ ＆ 形式検証に強い言語選択|Spec-Implementation-Gap-and-Languages]]
+   - 仕様（TLA+/Lean）と本番コードの一致をチェックする4段階手法（PBT / 差分テスト＆トレース検証 / コード生成 / 言語内蔵検証）
+   - AI時代になぜ厳しい言語（Rust / Dafny / Lean）が有利になるか
+   - 実務のハイブリッド構成（外側TS × 内側検証特化コア）
+6. [[実プロダクトでのエンジニアリング実践（Day 2以降）|Day2-Engineering-Playbook]]
    - テンプレートの先にある「本物のエンジニアリング」の5つの軸
    - ガーデニング、Paved Road設計、不変条件の発見、検証UX、レガシー導入戦略
