@@ -27,8 +27,8 @@ Lauren Tan氏の講演 **「All Code Is Slop (Except Mine)」** の知見を実�
    - AIの `sorry` 誤魔化しを弾く Slop 防止ガード
 5. [[仕様と実装のギャップ ＆ 形式検証に強い言語選択|Spec-Implementation-Gap-and-Languages]]
    - 仕様（TLA+/Lean）と本番コードの一致をチェックする4段階手法（PBT / 差分テスト＆トレース検証 / コード生成 / 言語内蔵検証）
-   - AI時代になぜ厳しい言語（Rust / Dafny / Lean）が有利になるか
-   - 実務のハイブリッド構成（外側TS × 内側検証特化コア）
+   - 見張り番問題（PBT自身の正しさ・ミューテーションテスト）と、人間がレビューすべき3点
+   - AI時代になぜ厳しい言語（Rust / Dafny / Lean）が有利になるか・実務のハイブリッド構成
 6. [[実プロダクトでのエンジニアリング実践（Day 2以降）|Day2-Engineering-Playbook]]
    - テンプレートの先にある「本物のエンジニアリング」の5つの軸
    - ガーデニング、Paved Road設計、不変条件の発見、検証UX、レガシー導入戦略
