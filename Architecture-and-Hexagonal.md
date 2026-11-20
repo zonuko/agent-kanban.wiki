@@ -90,3 +90,39 @@ AIが1日何百PRも生成する前提では、上記の伝統的な構造に **
   - 同期仕様と不変条件 → `specs/SyncBoard.tla` / `specs/lean/KanbanProofs.lean` / `packages/core/src/invariants.ts`
   - 状態遷移図 → 手書きせずコードから毎回自動生成される `artifacts/state-chart.md`
   - UI構造 → `tools/verify-runtime.mjs` で実装との一致を毎回検証する `specs/feature-map.json`
+
+---
+
+## 7. なぜ層構造は20年以上生き残り、AI時代に再評価されているのか
+
+「DBを差し替えられるから」は表向きの建前であり（実務ではほぼ起きない）、本当に使われ続けている理由は以下の **4つの本質** にあります：
+
+1. **変更周期が違うものを隔離する免震構造**：毎週変わる UI や半年で変わる外部API・SDK の振動を、数年〜10年残るビジネスルール（核）に伝播させない。
+2. **決定論（純粋計算）と非決定論（I/O・時間・通信）の分離**：核を純粋に保つことでモック不要・ミリ秒のテストが可能になり、そのまま PBT・TLA+・Lean 4 の検証土台になる。
+3. **認知負荷（＝AIのコンテキスト量）の局所化**：人間のワーキングメモリにも AI のコンテキストウィンドウにも上限があるため、境界の内側と型契約だけ見て安全に変更できる局所性が決定的に効く。
+4. **マルチチャネル（入口の増殖）への耐性**：Web UI だけでなく HTTP API・CLI・MCP（AIエージェント）・Webhook と入口が増えても、薄い変換アダプターを貼るだけで同じ不変条件が効く。
+
+一方で、**「横に層を割りすぎる（DTO/Mapper/UseCase ボイラープレート地獄）」「実装が1つしかないのに全部 Interface 化する」**のは現代（特に AI 時代）では Slop を増殖させる罠として避けられ、**縦割り（モジュラーモノリス／垂直スライス）× 各モジュール内のシンプルな2層（純粋な核＋薄い副作用アダプター）**へ洗練されつつあります。
+
+---
+
+## 8. 「大域モナド」としてのヘキサゴナル（IO / Free モナドとの対応）
+
+Functional Core, Imperative Shell やヘキサゴナルアーキテクチャは、関数型プログラミングにおける **`IO` モナド／Free モナド／代数的エフェクトによる副作用分離**と数学的・構造的に同じ原理を、**関数単位ではなくパッケージ・アーキテクチャ単位（大域レベル）で強制したもの**です（Mark Seemann はこれを **Impureim Sandwich（不純—純粋—不純のサンドイッチ）** と呼んでいます）。
+
+| 関数型 / モナドの世界 | `agent-kanban`（大域アーキテクチャの世界） |
+| --- | --- |
+| 純粋関数（`A -> B`） | `packages/core`（I/O・時刻・HTTP・DOM 一切禁止） |
+| 型システムによる `IO` 隔離 | `tools/check-deps.mjs` ＋ `slop-guard` による物理遮断 |
+| Free モナド / Elm の `Cmd`（副作用の命令データ） | `clientMoveTask` が `fetch()` せず `OutboxOperation` データを返す設計 |
+| 外側のランタイム / インタープリタ | `packages/framework`（通信）と `packages/server/src/storage.ts`（永続化） |
+
+### 参考文献（この関係性を深掘りする必読資料）
+
+- **講演**：Gary Bernhardt — *Boundaries*（2012）— 「Functional Core, Imperative Shell」の原点
+- **記事・講演**：Mark Seemann — *From dependency injection to dependency rejection* / *Functional architecture - The pits of success*（ploeh blog）— OOP の DI/ヘキサゴナルと IOモナド・Impureim Sandwich の対応を明快に論じた必読シリーズ
+- **書籍**：Scott Wlaschin — *Domain Modeling Made Functional*（邦訳：『関数型ドメインモデリング』）— DDD × ヘキサゴナル × 型安全・I/Oの外縁隔離
+- **書籍**：Eric Normand — *Grokking Simplicity*（邦訳：『なっとく！関数型プログラミング』）— 「データ・計算・アクション」の3分離による大域的な副作用管理
+- **書籍**：Alexander Granin — *Functional Design and Architecture* — Free モナド / Tagless Final とヘキサゴナル（Port＝命令データ / Adapter＝インタープリタ）の1対1対応
+- **論文**：Ben Moseley & Peter Marks — *Out of the Tar Pit*（2006）— 複雑さの元凶である可変状態・制御フローと純粋ロジックを分離するアーキテクチャの古典的名論文
+
