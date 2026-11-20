@@ -29,6 +29,10 @@ Lauren Tan氏の講演 **「All Code Is Slop (Except Mine)」** の知見を実�
    - 仕様（TLA+/Lean）と本番コードの一致をチェックする4段階手法（PBT / 差分テスト＆トレース検証 / コード生成 / 言語内蔵検証）
    - 見張り番問題（PBT自身の正しさ・ミューテーションテスト）と、人間がレビューすべき3点
    - AI時代になぜ厳しい言語（Rust / Dafny / Lean）が有利になるか・実務のハイブリッド構成
-6. [[実プロダクトでのエンジニアリング実践（Day 2以降）|Day2-Engineering-Playbook]]
+6. [[形式手法・ツール選定ガイド（TLA+ / Lean 以外の選択肢）|Formal-Methods-Selection-Guide]]
+   - 課題別の選定フローチャート（Quint / Alloy / Dafny / Z3 / Kani / Verus / DST 等）
+   - 5カテゴリの形式手法・ツール比較表
+   - AI時代の運用ワークフロー（人間 vs AI の役割分担）
+7. [[実プロダクトでのエンジニアリング実践（Day 2以降）|Day2-Engineering-Playbook]]
    - テンプレートの先にある「本物のエンジニアリング」の5つの軸
    - ガーデニング、Paved Road設計、不変条件の発見、検証UX、レガシー導入戦略
